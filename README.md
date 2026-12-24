@@ -6,6 +6,7 @@ CoAtNet paclet for the Wolfram Language. The files are in the
 
 ```wolfram
 net = CoAtNetPretrained["CoAtNet-0", "CIFAR-100"]
+net = CoAtNetPretrained["CoAtNet-0-rw", "ImageNet-1k"]
 ```
 
 and checks each file against its SHA-256 checksum before use.
@@ -31,7 +32,28 @@ The input encoder normalises with the ImageNet mean and variance, as every netwo
 paclet does. CIFAR-100 images are small, so these weights are most useful for small images or
 as a starting point to fine-tune; they are not a substitute for weights trained on ImageNet.
 
+## ImageNet-1k, converted from timm
+
+Release `timm-coatnet-rw-v1` holds the ImageNet weights of four CoAtNet networks from
+[PyTorch Image Models (timm)](https://github.com/huggingface/pytorch-image-models), trained by
+Ross Wightman, converted to Wolfram networks. They use the paclet's `-rw` variants, which
+reproduce timm's design (it differs from the paper's in several details).
+
+| File | timm model | Size | SHA-256 | ImageNet top-1 / top-5 |
+|---|---|---|---|---|
+| `CoAtNet-Nano-rw_ImageNet-1k_224.wlnet` | `coatnet_nano_rw_224.sw_in1k` | 61.0 MB | `fca55f518e12bb084d421bd36db0aaa0a124622c63d0d4ac7a7ade89672c58e7` | 81.7% / 95.7% |
+| `CoAtNet-0-rw_ImageNet-1k_224.wlnet` | `coatnet_0_rw_224.sw_in1k` | 110.2 MB | `0b363aaf12262c6200a039d4e90cf7b1635e1d139baff3025c7a4190e46b7cfe` | 82.4% / 95.8% |
+| `CoAtNet-1-rw_ImageNet-1k_224.wlnet` | `coatnet_1_rw_224.sw_in1k` | 167.8 MB | `5824cbbc80138b2d035d23d1a5182557d36a66ee8112288640558b8c4ea34dbe` | 83.6% / 96.4% |
+| `CoAtNet-2-rw_ImageNet-1k_224.wlnet` | `coatnet_2_rw_224.sw_in12k_ft_in1k` | 296.4 MB | `416b50a69d880b6ad3e120569988c024a843d3bcd0768606c6c4757f60faf861` | 86.6% / 97.9% |
+
+The accuracies are timm's own, on the 50,000 ImageNet validation images with timm's
+preprocessing (resize and centre crop). The converted networks give the same logits as timm
+to within 2e-5 on a reference input (converted with timm 1.0.31 and Wolfram Engine 15.0).
+Each takes a 224 x 224 RGB image and outputs one of the 1,000 ImageNet class names.
+
 ## Licence
 
-MIT, see [LICENSE](LICENSE). CIFAR-100 is described in A. Krizhevsky, *Learning Multiple
+MIT, see [LICENSE](LICENSE), except the files of release `timm-coatnet-rw-v1`, which are
+derived from timm's weights and are under the Apache License 2.0: see [NOTICE](NOTICE) and
+[LICENSE-APACHE-2.0](LICENSE-APACHE-2.0). CIFAR-100 is described in A. Krizhevsky, *Learning Multiple
 Layers of Features from Tiny Images*, 2009.

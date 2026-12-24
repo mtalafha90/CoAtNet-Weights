@@ -1,0 +1,15 @@
+The files in the release timm-coatnet-rw-v1 (CoAtNet-Nano-rw_ImageNet-1k_224.wlnet,
+CoAtNet-0-rw_ImageNet-1k_224.wlnet, CoAtNet-1-rw_ImageNet-1k_224.wlnet and
+CoAtNet-2-rw_ImageNet-1k_224.wlnet) contain weights from PyTorch Image Models (timm),
+https://github.com/huggingface/pytorch-image-models, Copyright 2019 Ross Wightman,
+licensed under the Apache License, Version 2.0 (see LICENSE-APACHE-2.0):
+
+  coatnet_nano_rw_224.sw_in1k
+  coatnet_0_rw_224.sw_in1k
+  coatnet_1_rw_224.sw_in1k
+  coatnet_2_rw_224.sw_in12k_ft_in1k
+
+Modification: the PyTorch tensors were converted, unchanged in value, into Wolfram
+Language networks (.wlnet) by Pretraining/ConvertTimm.wls of the CoAtNet paclet.
+These files are distributed under the Apache License, Version 2.0, not the MIT licence
+of the rest of this repository.
