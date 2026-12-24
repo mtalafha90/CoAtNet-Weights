@@ -7,6 +7,7 @@ CoAtNet paclet for the Wolfram Language. The files are in the
 ```wolfram
 net = CoAtNetPretrained["CoAtNet-0", "CIFAR-100"]
 net = CoAtNetPretrained["CoAtNet-0-rw", "ImageNet-1k"]
+net = CoAtNetPretrained["CoAtNet-0-rw", "CIFAR-100"]
 ```
 
 and checks each file against its SHA-256 checksum before use.
@@ -51,9 +52,29 @@ preprocessing (resize and centre crop). The converted networks give the same log
 to within 2e-5 on a reference input (converted with timm 1.0.31 and Wolfram Engine 15.0).
 Each takes a 224 x 224 RGB image and outputs one of the 1,000 ImageNet class names.
 
+## CoAtNet-0-rw, CIFAR-100, fine-tuned from ImageNet-1k
+
+| | |
+|---|---|
+| File | `CoAtNet-0-rw_CIFAR-100_128.wlnet` (107.0 MB), release `coatnet-0-rw-cifar100-v1` |
+| SHA-256 | `95391900dcebd79952595556748dab6525808ade843b995900dbe77584495c9a` |
+| Network | CoAtNet-0-rw, 128 x 128 RGB input, 100 classes, 26.7 million parameters |
+| Started from | `CoAtNet-0-rw_ImageNet-1k_224.wlnet` above (timm's `coatnet_0_rw_224.sw_in1k`) |
+| Held-out accuracy | 89.7% top-1, 98.2% top-5 on the 10,000 CIFAR-100 test images |
+
+The ImageNet weights were resized to 128 x 128 input, given a new 100-class classifier, and
+trained for 15 passes over the CIFAR-100 training images with Adam (learning rate 0.0001,
+otherwise the recipe of the CoAtNet-0 network above), in about 70 minutes on the same GPU. The
+last pass was run from the checkpoint of pass 14. The file is the network after the last pass;
+the test images were used only to report accuracy.
+
+ImageNet was released for non-commercial research only. timm's author advises users to assume
+that this also applies to weights trained on it, and to take legal advice before using them in
+a commercial product. That applies to this network and to the ImageNet-1k networks above.
+
 ## Licence
 
-MIT, see [LICENSE](LICENSE), except the files of release `timm-coatnet-rw-v1`, which are
-derived from timm's weights and are under the Apache License 2.0: see [NOTICE](NOTICE) and
+MIT, see [LICENSE](LICENSE), except the files of releases `timm-coatnet-rw-v1` and
+`coatnet-0-rw-cifar100-v1`, which are derived from timm's weights and are under the Apache License 2.0: see [NOTICE](NOTICE) and
 [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0). CIFAR-100 is described in A. Krizhevsky, *Learning Multiple
 Layers of Features from Tiny Images*, 2009.

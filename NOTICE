@@ -11,5 +11,11 @@ licensed under the Apache License, Version 2.0 (see LICENSE-APACHE-2.0):
 
 Modification: the PyTorch tensors were converted, unchanged in value, into Wolfram
 Language networks (.wlnet) by Pretraining/ConvertTimm.wls of the CoAtNet paclet.
-These files are distributed under the Apache License, Version 2.0, not the MIT licence
+
+The file in the release coatnet-0-rw-cifar100-v1 (CoAtNet-0-rw_CIFAR-100_128.wlnet) is
+derived from coatnet_0_rw_224.sw_in1k above, under the same licence.
+Modification: the converted weights were resized to 128 x 128 input, the classifier was
+replaced, and the network was trained further on CIFAR-100, which changed its weights.
+
+All these files are distributed under the Apache License, Version 2.0, not the MIT licence
 of the rest of this repository.
