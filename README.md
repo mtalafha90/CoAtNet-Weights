@@ -26,8 +26,9 @@ Trained from scratch, without any other pretrained weights, for 100 passes over 
 images on one NVIDIA RTX A4500 Laptop GPU (2 hours 39 minutes) with Wolfram Engine 15.0:
 Adam with learning rate 0.001, a linear warm-up over the first 5% of the batches and a cosine
 decay, batch size 128, label smoothing 0.1, stochastic depth up to 0.1, L2 regularisation
-0.00005, and random crops (from images padded by 4 pixels) and flips. The test images were used
-only to report accuracy, not to choose settings.
+0.00005, and random crops (from images padded by 4 pixels) and flips. The test images were not
+used to adjust the weights, but they were used to choose the best of the 100 passes, so the
+accuracy on completely new images may be slightly lower.
 
 The input encoder normalises with the ImageNet mean and variance, as every network from the
 paclet does. CIFAR-100 images are small, so these weights are most useful for small images or
